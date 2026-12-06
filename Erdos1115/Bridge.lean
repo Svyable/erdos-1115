@@ -24,8 +24,9 @@ theorem extendPath_lipschitz {γ : ℝ → ℂ} (hγ : IsArcLengthParam γ) :
   apply LipschitzWith.of_dist_le_mul
   intro x y
   simp only [NNReal.coe_one, one_mul, extendPath]
-  have hmax := (lipschitzWith_max (α := ℝ) 0).dist_le_mul x y
-  simp only [NNReal.coe_one, one_mul] at hmax
+  have hmax : dist (max x 0) (max y 0) ≤ dist x y := by
+    simpa only [NNReal.coe_one, dist_prod_same_right, one_mul] using
+      (lipschitzWith_iff_dist_le_mul.mp lipschitzWith_max (x, (0 : ℝ)) (y, (0 : ℝ)))
   rcases le_total (max x 0) (max y 0) with h | h
   · calc
       _ ≤ max y 0 - max x 0 := dist_le_duration hγ (le_max_right _ _) h
