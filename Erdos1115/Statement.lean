@@ -11,6 +11,7 @@ open scoped ENNReal
 
 namespace Erdos516
 
+/-- Entire function with a global finite-order exponential bound. -/
 def OfFiniteOrder {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     [NormedAddCommGroup F] [NormedSpace ℂ F] (f : E → F) : Prop :=
   Differentiable ℂ f ∧ ∃ c ≥ 0, ∃ a ≥ 0, ∀ z, ‖f z‖ ≤ c * Real.exp (‖z‖ ^ a)
@@ -19,15 +20,19 @@ end Erdos516
 
 namespace Erdos1115
 
+/-- Arc length on nonnegative parameter intervals equals the elapsed time. -/
 def IsArcLengthParam (γ : ℝ → ℂ) : Prop :=
   ∀ a b : ℝ, 0 ≤ a → a ≤ b → eVariationOn γ (Set.Icc a b) = ENNReal.ofReal (b - a)
 
+/-- A nonnegative-time arc-length path along which the modulus of f diverges. -/
 def IsAsymptoticPath (f : ℂ → ℂ) (γ : ℝ → ℂ) : Prop :=
   IsArcLengthParam γ ∧ Tendsto (fun t : ℝ ↦ ‖f (γ t)‖) atTop atTop
 
+/-- Total visit time in the open disk, counting repeated traversals. -/
 noncomputable def lengthInDisc (γ : ℝ → ℂ) (r : ℝ) : ℝ≥0∞ :=
   volume {t : ℝ | 0 ≤ t ∧ ‖γ t‖ < r}
 
+/-- Maximum modulus on the circle of a nonnegative radius. -/
 noncomputable def maxModulus (f : ℂ → ℂ) (r : ℝ) : ℝ :=
   ⨆ z : {z : ℂ // ‖z‖ = r}, ‖f z‖
 

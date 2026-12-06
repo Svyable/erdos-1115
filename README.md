@@ -44,7 +44,7 @@ function and preserves all visits to each disc.
 - `Erdos1115/Bridge.lean`: exact path-model transport.
 - `Erdos1115/OrderZero.lean`: logarithmic cap strengthening.
 - `Challenge.lean`, `Solution.lean`, `comparator.json`:
-  independent declaration and definition comparison.
+  independent declaration and definition comparison. Challenge is self-contained and imports only Mathlib; its definitions are identical to the proof-free Statement module.
 - `Audit.lean`: standard-axiom checks.
 
 ## Verification
@@ -81,4 +81,4 @@ the metadata is a candidate until that happens. Because the
 substantive proof is adapted, the submitter must accurately describe
 the relationship and satisfy Palomar's submission authorization
 requirements, not claim first authorship of the imported proof.
-Do not submit or assert author consent before it is established.
+Do not submit or assert author consent before it is established. Palomar explicitly requires the submitter to be responsible for the substantive formalization or have approval from someone who is. Apache-2.0 reuse alone is not a declaration of that relationship. See [policy section 4](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md#4-confirm-that-you-are-authorised-to-submit).

@@ -13,9 +13,7 @@ project:
     These are classical mathematical results of Gol'dberg and Eremenko,
     not a new resolution or first formalization.
   authors:
-    - "Codex (imported proof)"
-    - "GPT-5.6 Sol (imported proof)"
-    - "Sven Hardy Benson (adaptation and maintenance, with ChatGPT)"
+    - "Sven Hardy Benson"
   license: "Apache-2.0"
   responsible_maintainers:
     - "Sven Hardy Benson"
@@ -49,7 +47,6 @@ sources:
     relationship: "background"
     note: "Problems 2.7 and 2.41, including Hayman's positive ray result and the counterexamples."
   - title: "Erdos1115.lean in plby/lean-proofs"
-    authors: ["Codex", "GPT-5.6 Sol"]
     contributors:
       - name: "Boris Alexeev"
         role: "source repository maintainer"
@@ -57,7 +54,7 @@ sources:
     type: "formalization"
     relationship: "adapts"
     license: "Apache-2.0"
-    note: "Substantive analytic construction imported with its original header. New work is compatibility, exact upstream bridge, and order-zero growth proof. Source authors have not endorsed this adaptation."
+    note: "Substantive analytic construction imported with its original header, crediting Codex and GPT-5.6 Sol. New work is compatibility, exact upstream bridge, and order-zero growth proof. Source authors have not endorsed this adaptation."
     author_endorsement: "not-contacted"
 
 related_formalizations:
@@ -112,7 +109,7 @@ fidelity:
 review:
   status: "Candidate adaptation; exact-revision independent verification pending"
   reviewers: ["none (independent human review)"]
-  notes: "The source proof predates this project. No priority, author endorsement, or Palomar acceptance is claimed. Verify submission authorization before registering an adaptation."
+  notes: "The source proof predates this project. No priority, author endorsement, or Palomar acceptance is claimed. The human project author is responsible for the new bridge and order-zero adaptation, not the imported construction. Verify substantive-formalization submission authorization before registration."
 
 alignment:
   namespace: "Erdos1115"
