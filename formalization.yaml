@@ -1,0 +1,128 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős 1115: order-zero counterexamples to linear-length asymptotic paths"
+  description: >-
+    An attributed adaptation of the existing Codex/GPT-5.6 Sol formalization
+    in Boris Alexeev's collection, with an exact Formal Conjectures
+    arc-length bridge and an explicit order-zero growth strengthening.
+    For any divergent real function phi, construct a nonconstant entire
+    function of order zero satisfying log M(r) <= C phi(r) (log r)^2
+    eventually, with no linear-length asymptotic path to infinity.
+    These are classical mathematical results of Gol'dberg and Eremenko,
+    not a new resolution or first formalization.
+  authors:
+    - "Sven Hardy Benson"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Sven Hardy Benson"
+
+classification:
+  arxiv: ["math.CV"]
+  msc2020: ["30D15", "30D20", "68V15"]
+
+sources:
+  - title: "Erdős Problem 1115"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem proposer"
+      - name: "Thomas Bloom"
+        role: "editor (erdosproblems.com)"
+    id: "https://www.erdosproblems.com/1115"
+    type: "web post"
+    relationship: "formalizes"
+    note: "The precise negative linear-length question, not an optimality theorem for every entire function."
+  - title: "On asymptotic curves of entire functions of finite order"
+    authors: ["A. A. Gol'dberg", "A. È. Eremenko"]
+    id: "https://doi.org/10.1070/SM1980v037n04ABEH001989"
+    type: "article"
+    location: "Math. USSR-Sb. 37 (1980), 509–533; Russian original 1979"
+    relationship: "formalizes"
+    note: "Theorem 1, order-zero counterexamples arbitrarily close to logarithmic-square growth."
+  - title: "Research problems in function theory"
+    authors: ["W. K. Hayman", "E. F. Lingham"]
+    id: "arXiv:1809.07200"
+    type: "book"
+    relationship: "background"
+    note: "Problems 2.7 and 2.41, including Hayman's positive ray result and the counterexamples."
+  - title: "Erdos1115.lean in plby/lean-proofs"
+    contributors:
+      - name: "Boris Alexeev"
+        role: "source repository maintainer"
+    id: "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos1115.lean"
+    type: "formalization"
+    relationship: "adapts"
+    license: "Apache-2.0"
+    note: "Substantive analytic construction imported with its original header, crediting Codex and GPT-5.6 Sol. New work is compatibility, exact upstream bridge, and order-zero growth proof. Source authors have not endorsed this adaptation."
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/plby/lean-proofs/tree/8822f7ddef30fadbd92e1c6ab4ed897af356af5e"
+    relationship: "builds-on"
+    note: "Existing stronger near-threshold finite-order result, including geometric barriers."
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/7694"
+    relationship: "adapts"
+    note: "Merged upstream statement and exact length convention, Apache-2.0."
+  - id: "https://lefttosolve.com/p/Erdos1115.erdos_1115"
+    relationship: "other"
+    note: "Reports a checked proof of the exact upstream theorem; not imported."
+
+status:
+  scope: >-
+    Targets the exact Formal Conjectures negative linear-length theorem and
+    the stronger classical order-zero arbitrarily slow excess variant.
+    Both solution declarations are authored without admissions, but the
+    port and new wrappers require successful CI before submission.
+    The positive Hayman ray theorem, prescribed positive order variants,
+    and the broader optimal-length question are outside this submission.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Codex", "GPT-5.6 Sol", "ChatGPT"]
+      framework: "Attributed existing formalization plus AI-assisted wrapper development"
+      tool_setup: "Pinned Lean 4 and Mathlib; tactic proofs, GitHub CI, Comparator and three-kernel replay."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "hosted CI"
+        prompting_notes: "Preserve the existing construction, prove exact arc-length fidelity, and cap growth by log r to obtain order zero."
+  spend_usd: "not tracked"
+  notes: "Do not attribute the imported analytic development to the adapting maintainer."
+
+fidelity:
+  divergences: >-
+    The upstream path is arc-length parametrized only on nonnegative
+    times; the imported theorem uses a globally 1-Lipschitz parameter
+    and real-valued disc-visit time. The bridge extends constantly
+    to negative times, derives spatial escape from divergent values,
+    and transports the extended-real bound to the real bound.
+    Order zero is expressed as a global exponential bound for every
+    positive order parameter. The growth estimate is one-sided
+    for sufficiently large radii and uses the open disc; the source
+    closed-disc obstruction transfers by doubling the radius.
+
+review:
+  status: "Candidate adaptation; exact-revision independent verification pending"
+  reviewers: ["none (independent human review)"]
+  notes: "The source proof predates this project. No priority, author endorsement, or Palomar acceptance is claimed. The human project author is responsible for the new bridge and order-zero adaptation, not the imported construction. Verify substantive-formalization submission authorization before registration."
+
+alignment:
+  namespace: "Erdos1115"
+  statements:
+    - source: "Formal Conjectures Erdős 1115 (PR #7694)"
+      lean: "Erdos1115.erdos_1115"
+      module: "Solution"
+      status: "candidate"
+      note: "Exact proposition and definitions compared; derived from the order-zero witness."
+    - source: "Gol'dberg–Eremenko Theorem 1"
+      lean: "Erdos1115.erdos_1115.variants.slow_growth_counterexample"
+      module: "Solution"
+      status: "candidate"
+      note: "Arbitrary divergent excess with explicit order zero; requires CI."
+
+acknowledgements: "Gol'dberg and Eremenko, Boris Alexeev, Codex, GPT-5.6 Sol, Formal Conjectures authors, Mathlib, Thomas Bloom, and Palomar Registry."

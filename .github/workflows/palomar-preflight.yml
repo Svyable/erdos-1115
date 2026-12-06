@@ -1,0 +1,35 @@
+name: Official Palomar mechanical preflight
+on:
+  workflow_dispatch:
+    inputs:
+      authorized:
+        description: I confirm the declared substantive-formalization relationship is accurate
+        type: boolean
+        required: true
+        default: false
+      authorization_relationship:
+        description: Relationship to the substantive formalization (not just repository write access)
+        type: choice
+        required: true
+        options:
+          - I have approval from a responsible author or maintainer
+          - I am a responsible author or maintainer
+      authorization_evidence:
+        description: Optional public evidence or note documenting the relationship
+        type: string
+        required: false
+        default: ""
+permissions:
+  contents: read
+jobs:
+  palomar:
+    if: inputs.authorized
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: Svyable/erdos-1115
+      commit: ${{ github.sha }}
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: e1115check01
+      mode: full
+      options: >-
+        {"comparator_config_path":"comparator.json","formalization_metadata_path":"formalization.yaml","authorization_relationship":${{ toJSON(inputs.authorization_relationship) }},"authorization_evidence":${{ toJSON(inputs.authorization_evidence) }}}
