@@ -82,3 +82,5 @@ substantive proof is adapted, the submitter must accurately describe
 the relationship and satisfy Palomar's submission authorization
 requirements, not claim first authorship of the imported proof.
 Do not submit or assert author consent before it is established. Palomar explicitly requires the submitter to be responsible for the substantive formalization or have approval from someone who is. Apache-2.0 reuse alone is not a declaration of that relationship. See [policy section 4](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md#4-confirm-that-you-are-authorised-to-submit).
+
+The manually dispatched `Official Palomar mechanical preflight` workflow calls the registry's actual reusable verifier at a pinned pipeline revision in full mode. It requires the maintainer to confirm the authorization relationship explicitly. It is predictive, not a registry submission. Run it against the exact candidate commit after ordinary CI passes; inspect its mechanical report before using the submission form.
