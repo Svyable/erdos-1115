@@ -1,4 +1,8 @@
-import Erdos1115.Bridge
+module
+
+public import Erdos1115.Bridge
+
+@[expose] public section
 
 open Filter Set MeasureTheory Asymptotics
 open scoped ENNReal Topology

@@ -1,4 +1,8 @@
-import Erdos1115.OrderZero
+module
+
+public import Erdos1115.OrderZero
+
+@[expose] public section
 
 open Filter MeasureTheory
 open scoped ENNReal
