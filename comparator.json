@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos1115.erdos_1115",
+    "Erdos1115.erdos_1115.variants.slow_growth_counterexample"
+  ],
+  "definition_names": [
+    "Erdos516.OfFiniteOrder",
+    "Erdos1115.IsArcLengthParam",
+    "Erdos1115.IsAsymptoticPath",
+    "Erdos1115.lengthInDisc",
+    "Erdos1115.maxModulus",
+    "Erdos1115.MainStatement",
+    "Erdos1115.SlowGrowthStatement"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
