@@ -1,4 +1,8 @@
-import Solution
+module
+
+public import Solution
+
+@[expose] public section
 
 #print axioms Erdos1115Imported.not_erdos_1115
 #print axioms Erdos1115.no_linear_of_barriers

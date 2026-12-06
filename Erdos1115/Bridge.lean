@@ -1,5 +1,9 @@
-import Erdos1115.Statement
-import Erdos1115.Imported.GoldbergEremenko
+module
+
+public import Erdos1115.Statement
+public import Erdos1115.Imported.GoldbergEremenko
+
+@[expose] public section
 
 open Filter Set MeasureTheory Asymptotics
 open scoped ENNReal NNReal Topology

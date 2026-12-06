@@ -4,7 +4,11 @@ Licensed under the Apache License, Version 2.0; see LICENSE.
 Definitions adapted from FormalConjectures/ErdosProblems/1115.lean
 and 516.lean at 7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open MeasureTheory Filter
 open scoped ENNReal

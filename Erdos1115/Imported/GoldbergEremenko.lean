@@ -20,17 +20,21 @@ Copyright (c) 2026. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import Mathlib.Analysis.Complex.AbsMax
-import Mathlib.Analysis.Complex.CoveringMap
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.Complex.LocallyUniformLimit
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import Mathlib.Topology.ContinuousMap.Polynomial
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Complex.AbsMax
+public import Mathlib.Analysis.Complex.CoveringMap
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+public import Mathlib.Topology.ContinuousMap.Polynomial
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Erdős Problem 1115
