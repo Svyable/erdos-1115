@@ -14,7 +14,8 @@ theorem erdos_1115 : MainStatement := by
   obtain ⟨f, hf, hn, hz, _, hbad⟩ :=
     order_zero_threshold (fun r : ℝ => r) tendsto_id
   obtain ⟨c, hc, hg⟩ := hz 1 zero_lt_one
-  have hfinite : Erdos516.OfFiniteOrder f := ⟨hf, c, hc, 1, zero_le_one, hg⟩
+  have hfinite : Erdos516.OfFiniteOrder f :=
+    ⟨hf, c, hc, 1, zero_le_one, fun z => by simpa [Real.rpow_one, pow_one] using hg z⟩
   obtain ⟨γ, hγ, hlin⟩ := h f hfinite hn
   exact hbad γ hγ hlin
 

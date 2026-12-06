@@ -27,7 +27,7 @@ theorem order_zero_threshold : SlowGrowthStatement := by
   · rintro ⟨c, hc⟩
     exact hne ((hc z).trans (hc w).symm)
   · intro a ha
-    have hsmall := (Real.isLittleO_log_rpow_rpow_atTop (3 : ℝ) ha).bound
+    have hsmall := (isLittleO_log_rpow_rpow_atTop (3 : ℝ) ha).bound
       (show (0 : ℝ) < 1 by norm_num)
     obtain ⟨R, hR⟩ := eventually_atTop.1 hsmall
     let B := max (max 1 R) (Erdos1115Imported.constructionActivation ψ hψ 0)
@@ -43,7 +43,7 @@ theorem order_zero_threshold : SlowGrowthStatement := by
     have hr0 : 0 ≤ r := zero_le_one.trans hr1
     have hpow := hR r hrR
     have hcube : Real.log r ^ (3 : ℕ) ≤ r ^ a := by
-      simpa [Real.rpow_natCast, Real.norm_of_nonneg (Real.rpow_nonneg hlog _),
+      simpa [Real.rpow_natCast, abs_of_nonneg hlog, Real.norm_of_nonneg (Real.rpow_nonneg hlog _),
         Real.norm_of_nonneg (Real.rpow_nonneg hr0 _)] using hpow
     have hψle : ψ r ≤ Real.log r := min_le_right _ _
     have hbound : ψ r * (Real.log r) ^ 2 ≤ r ^ a := by
