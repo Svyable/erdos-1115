@@ -29,3 +29,5 @@ Copyright The Formal Conjectures Authors; Apache-2.0.
 The new bridge and order-zero cap proof were developed with ChatGPT
 under Sven Hardy Benson's direction. The verification script and
 manifest are adapted from Svyable/erdos-514 (Apache-2.0).
+
+Port repair: Mathlib v4.35.0-rc2 renamed the explicit type argument of `summable_geometric_of_norm_lt_one` from `K` to `R`. No mathematical step is changed.

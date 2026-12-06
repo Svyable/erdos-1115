@@ -1687,7 +1687,7 @@ lemma stageError_pos (n : ℕ) : 0 < stageError n := by
 
 lemma summable_stageError : Summable stageError := by
   have h : Summable (fun n : ℕ ↦ (1 / 2 : ℝ) ^ n) :=
-    summable_geometric_of_norm_lt_one (K := ℝ) (by norm_num : ‖(1 / 2 : ℝ)‖ < 1)
+    summable_geometric_of_norm_lt_one (R := ℝ) (by norm_num : ‖(1 / 2 : ℝ)‖ < 1)
   have hm : Summable (fun n : ℕ ↦ (1 / 8 : ℝ) * (1 / 2 : ℝ) ^ n) :=
     h.mul_left (1 / 8 : ℝ)
   exact hm.congr fun n ↦ by
