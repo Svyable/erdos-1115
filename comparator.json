@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos1115.no_linear_asymptotic_path_of_gateBarriers",
+    "Erdos1115.erdos_1115_of_gateBarriers"
+  ],
+  "definition_names": [
+    "Erdos516.OfFiniteOrder",
+    "Erdos1115.IsArcLengthParam",
+    "Erdos1115.IsAsymptoticPath",
+    "Erdos1115.lengthInDisc",
+    "Erdos1115.GateBarrier",
+    "Erdos1115.HasGateBarriers"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

@@ -1,0 +1,165 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 1115: gate barriers and the length of asymptotic paths"
+  description: >-
+    Lean 4 formalization of the geometric half of the classical barrier
+    argument for Erdős Problem 1115 (Hayman's Problem 2.41). It proves that an
+    entire function with alternating gate barriers at arbitrarily large scales
+    has no asymptotic path of linear length in the sense of Formal Conjectures,
+    and that the Formal Conjectures statement erdos_1115 follows from the
+    existence of one nonconstant entire function of finite order with such
+    barriers. Constructing that function (Gol'dberg and Eremenko, 1979) is not
+    formalized here, so erdos_1115 itself is not proved.
+  authors:
+    - "Sven Hardy Benson"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Sven Hardy Benson"
+
+classification:
+  arxiv: ["math.CV"]
+  msc2020: ["30D15", "30D20", "03B35"]
+
+sources:
+  - title: "Erdős Problem #1115"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "site maintainer"
+    id: "https://www.erdosproblems.com/1115"
+    type: "web page"
+    location: "https://www.erdosproblems.com/1115"
+    relationship: "background"
+    note: "Lists the problem as solved: Hayman's positive result under log M(r) ≪ (log r)², and the Gol'dberg–Eremenko counterexamples."
+    author_endorsement: "not-contacted"
+  - title: "Research problems in function theory: new problems"
+    authors:
+      - "W. K. Hayman"
+    id: "Ha74"
+    type: "article"
+    location: "Proceedings of the Symposium on Complex Analysis (Canterbury, 1973), London Math. Soc. Lecture Note Ser. 12 (1974), 155–180"
+    relationship: "formalizes"
+    note: "Problem 2.41, attributed there to Erdős; erdosproblems.com notes Gol'dberg–Eremenko credit the question to Hayman."
+    author_endorsement: "n/a"
+  - title: "Research problems in function theory"
+    authors:
+      - "W. K. Hayman"
+      - "E. F. Lingham"
+    id: "arXiv:1809.07200"
+    type: "book"
+    location: "https://arxiv.org/abs/1809.07200"
+    relationship: "background"
+    note: "Problems 2.7 and 2.41 with updates; credits Hayman (1960) and Piranian with the straight-ray result under log M(r) = O((log r)²)."
+    author_endorsement: "not-contacted"
+  - title: "On asymptotic curves of entire functions of finite order"
+    authors:
+      - "A. A. Gol'dberg"
+      - "A. È. Erëmenko"
+    id: "https://doi.org/10.1070/SM1980v037n04ABEH001989"
+    type: "article"
+    location: "Mat. Sb. (N.S.) 109(151) (1979), 555–581; English translation Math. USSR-Sb. 37 (1980), 509–533"
+    relationship: "formalizes"
+    note: >-
+      Theorem 1 gives, for every φ(r) → ∞, an entire function with
+      log M(r) = O(φ(r)(log r)²) none of whose asymptotic curves has linear
+      length; Theorem 2 gives prescribed orders. This project formalizes only
+      the geometric step of a barrier argument of this kind, in a simplified
+      alternating-gate form. The analytic construction is not formalized.
+    author_endorsement: "not-contacted"
+  - title: "Slowly growing integral and subharmonic functions"
+    authors:
+      - "W. K. Hayman"
+    id: "Ha60b"
+    type: "article"
+    location: "Comment. Math. Helv. 34 (1960), 75–84"
+    relationship: "background"
+    note: "Positive side of the growth threshold, as reported by Hayman–Lingham and erdosproblems.com; not formalized and not inspected directly here."
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1115.lean"
+    relationship: "builds-on"
+    note: >-
+      Erdos516.OfFiniteOrder, IsArcLengthParam, IsAsymptoticPath and
+      lengthInDisc are copied from Formal Conjectures (Apache-2.0), and
+      Target.lean restates erdos_1115 verbatim.
+  - id: "https://github.com/Svyable/erdos-514/pull/16"
+    relationship: "adapts"
+    note: "dist_le_duration, duration_le_lengthInDisc and duration_ge_of_crossings are adapted from Erdos514/PathLength.lean."
+
+status:
+  scope: >-
+    Proved: the gate lemma (k alternating gate barriers at scale R force
+    parameter time at least 2(k-1)R inside |z| < 3R), the resulting absence of
+    linear-length asymptotic paths for any continuous f with gate barriers at
+    arbitrarily large scales, and the reduction of the Formal Conjectures
+    statement erdos_1115 to the existence of a nonconstant entire function of
+    finite order with gate barriers. Not proved: that existence statement (the
+    Runge-approximation and infinite-product construction), and therefore not
+    erdos_1115 itself, which Target.lean states with sorry outside the default
+    build and outside the comparator. Not formalized: Gol'dberg–Eremenko's
+    sharp growth envelope, prescribed orders, and Hayman's positive ray theorem.
+  sorry_count: 1
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude", "ChatGPT"]
+      framework: "n/a"
+      tool_setup: "AI assistants used to check the literature, draft and repair Lean proofs, checked with Lean and Lake"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not tracked"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    The mathematics is classical. The Lean proofs were developed with AI
+    assistance from Claude and ChatGPT and checked by the Lean kernel. The
+    human author chose the statements and audited them against the sources.
+
+fidelity:
+  divergences: >-
+    Definitions and the target statement follow Formal Conjectures exactly.
+    GateBarrier and HasGateBarriers are this project's names for the barrier
+    property; the gate lemma assumes only continuity of f. The proved theorem
+    erdos_1115_of_gateBarriers has the exact Formal Conjectures conclusion and
+    one explicit hypothesis, the existence of a barrier function.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Statements checked against FormalConjectures/ErdosProblems/1115.lean at
+    main. The alternating-gate construction was checked by hand
+    (research/LITERATURE.md). No external mathematical review yet. Do not
+    submit to the registry as a solution of erdos_1115 until the barrier
+    function is constructed in Lean.
+
+alignment:
+  namespace: "Erdos1115"
+  statements:
+    - source: "Barrier argument, geometric step"
+      lean: "Erdos1115.no_linear_asymptotic_path_of_gateBarriers"
+      module: "Challenge"
+      status: "proved"
+      note: "Every asymptotic path of a continuous f with gate barriers fails ℓ(r) = O(r)."
+    - source: "Erdős 1115 / Hayman 2.41, reduction"
+      lean: "Erdos1115.erdos_1115_of_gateBarriers"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact Formal Conjectures conclusion, assuming one nonconstant finite-order entire function with gate barriers."
+    - source: "Erdős 1115 / Hayman 2.41 (Formal Conjectures erdos_1115)"
+      lean: "Erdos1115.erdos_1115"
+      module: "Target"
+      status: "open"
+      note: "Classically true (Gol'dberg–Eremenko 1979). Formal proof needs the barrier function; stated with sorry, not in the comparator."
+
+acknowledgements: >-
+  W. K. Hayman, G. Piranian, A. A. Gol'dberg, A. È. Erëmenko, Paul Erdős,
+  Thomas Bloom, Mathlib, Google DeepMind's Formal Conjectures project for the
+  definitions and statement, and the Palomar starter template.
