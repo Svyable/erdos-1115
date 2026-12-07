@@ -1,0 +1,21 @@
+# A weighted total-length lift for entire functions
+
+**Written estimate, no novelty or Lean claim.** For every nonconstant entire f and every ε>0, there is a single asymptotic path to infinity along which |f|→∞ and whose total Euclidean length inside the disk |z|<r, counting every visit, satisfies
+
+    L(r) = o(r sqrt(log r · log M_f(r)) (log log r)^(1/2+ε)).
+
+In particular for finite order ρ it has L(r)=o(r^(1+ρ/2+δ)) simultaneously for all δ>0, and in order zero L=o(r^(1+δ)). The latter exponent conclusion for total length is already in [Toppila (1984), Theorem 4](https://www.acadsci.fi/mathematica/Vol09/vol09pp079-087.pdf), which credits a connection with Chang's work; no claim is made that the displayed explicit M_f estimate is absent from prior work. The estimate does not give the sublinear length asked for in #1115.
+
+Start with a local inverse at one nonzero regular value, and choose a small open angular arc on the target circle of radius R₀ inside its disk of definition. For each θ in that arc, lift the increasing radial segment w=t e^(iθ) maximally from t=R₀. Discard the countable set of angles of nonzero critical values for endpoint considerations. The union of the open initial segments R₀<t<T_θ gives an open subset on which the corresponding inverse F is holomorphic and injective: at every finite part of a lifted segment a finite chain of regular local inverses persists under small perturbations of the ray; uniqueness from the common initial inverse chart makes these continuations agree. A lift encountering a critical point terminates there, so the domain uses only segments on which regular continuation succeeds. Injectivity follows immediately from f(F(w))=w. If a ray avoiding critical values terminates at a finite T_θ>R₀, its lift must tend to infinity. Otherwise there is a bounded subsequence converging to a preimage of T_θ e^(iθ); this preimage is regular, and its inverse chart extends the terminal part of the segment, a contradiction.
+
+Take the complete radial length density
+
+    λ(r) = 1 / [(e+r) sqrt(log(e+r)) · (log log(e^e+r))^(1/2+ε)].
+
+It decreases to zero, has finite planar square integral, and every curve escaping to infinity has infinite λ-length (integrate the radial density along successive radius crossings). Injective change of variables gives a finite integral of λ(|F|)²|F'|² on the inverse domain. Fubini in polar coordinates gives finite E_θ=∫ λ(|F|)²|F'|² t dt for almost every θ. If its target endpoint is finite, Cauchy–Schwarz with dt/t bounds the λ-length of the segment by √(E_θ log(T_θ/R₀)), contradicting completeness. Hence almost every ray in the chart lifts indefinitely. The lift is itself proper since |f(F(te^(iθ)))|=t→∞.
+
+Fix one such ray. At radius r, every visit to the disk occurs for t≤M_f(r). For any fixed A>R₀ the length from the compact initial segment up to A is a finite number L_A. On later visits, λ(|F|)≥λ(r). Cauchy–Schwarz on the set of visit times, with dt/t measure at most log⁺(M_f(r)/A), gives
+
+    L(r) ≤ L_A + sqrt(log⁺(M_f(r)/A)) sqrt(E_θ(A,∞)) / λ(r).
+
+Here E_θ(A,∞) is the weighted energy over all t>A and tends to zero. Divide by sqrt(log M_f(r))/λ(r), let r→∞ and then A→∞. This gives the claimed little-o bound without picking a separate path for each radius. Liouville ensures M_f(r)→∞, so the finite initial length vanishes in that normalization. The finite-order corollary follows from log M_f(r)=O(r^(ρ+δ)) for every δ>0. No first-exit length is substituted for total length.
