@@ -1,6 +1,6 @@
 # Erdős 1115 — quantitative asymptotic paths
 
-**Status: proof package under verification, not yet a Palomar submission.**
+**Status: exact-head CI passed at `02841ab` (run 48481073756: build, axiom audit, Comparator, Lean/NanoDa/con-ron replay); not yet a Palomar submission. Any successor commit needs its own exact-head CI, and submission authorization for the adapted proof (below) must be confirmed by the submitter.**
 
 Erdős's precise linear-length question has a classical negative answer
 (Gol'dberg–Eremenko, 1979). The broader request for the best possible
@@ -76,8 +76,7 @@ compilation alone is not a successful Comparator check.
 
 [Submission instructions](https://palomar-registry.org/how-to-submit)
 and [submission form](https://submit.palomar-registry.org/).
-Use a public immutable revision only after the full replay passes;
-the metadata is a candidate until that happens. Because the
+Use a public immutable revision only after the full replay passes at that exact revision. Because the
 substantive proof is adapted, the submitter must accurately describe
 the relationship and satisfy Palomar's submission authorization
 requirements, not claim first authorship of the imported proof.

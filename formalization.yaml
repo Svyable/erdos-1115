@@ -72,13 +72,16 @@ status:
   scope: >-
     Targets the exact Formal Conjectures negative linear-length theorem and
     the stronger classical order-zero arbitrarily slow excess variant.
-    Both solution declarations are authored without admissions, but the
-    port and new wrappers require successful CI before submission.
+    Both solution declarations are authored without admissions. Exact-head
+    CI at 02841ab8f87adf8a075e03473871a1d1b2e46c5b (GitHub Actions run
+    48481073756) passed build, axiom audit, Comparator definition/statement
+    comparison and Lean/NanoDa/con-ron replay; any metadata-only successor
+    commit requires its own exact-head CI before submission.
     The positive Hayman ray theorem, prescribed positive order variants,
     and the broader optimal-length question are outside this submission.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
 
 automation:
   methods:
@@ -107,7 +110,7 @@ fidelity:
     closed-disc obstruction transfers by doubling the radius.
 
 review:
-  status: "Candidate adaptation; exact-revision independent verification pending"
+  status: "self-assessed"
   reviewers: ["none (independent human review)"]
   notes: "The source proof predates this project. No priority, author endorsement, or Palomar acceptance is claimed. The human project author is responsible for the new bridge and order-zero adaptation, not the imported construction. Verify substantive-formalization submission authorization before registration."
 
@@ -117,12 +120,12 @@ alignment:
     - source: "Formal Conjectures Erdős 1115 (PR #7694)"
       lean: "Erdos1115.erdos_1115"
       module: "Solution"
-      status: "candidate"
+      status: "proved"
       note: "Exact proposition and definitions compared; derived from the order-zero witness."
     - source: "Gol'dberg–Eremenko Theorem 1"
       lean: "Erdos1115.erdos_1115.variants.slow_growth_counterexample"
       module: "Solution"
-      status: "candidate"
-      note: "Arbitrary divergent excess with explicit order zero; requires CI."
+      status: "proved"
+      note: "Arbitrary divergent excess with explicit order zero; exact-head CI and independent-kernel replay passed at 02841ab (run 48481073756)."
 
 acknowledgements: "Gol'dberg and Eremenko, Boris Alexeev, Codex, GPT-5.6 Sol, Formal Conjectures authors, Mathlib, Thomas Bloom, and Palomar Registry."
