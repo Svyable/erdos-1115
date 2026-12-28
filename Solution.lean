@@ -1,6 +1,7 @@
 module
 
 public import Erdos1115.OrderZero
+public import Erdos1115.CommonRadii
 
 @[expose] public section
 
